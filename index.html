@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michel Best Images — Tableau de bord · Décembre 2026</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:'Inter','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+    background:#eef1f6;color:#1b2430;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit}
+  .app{display:flex;min-height:100vh}
+
+  /* ============ SIDEBAR ============ */
+  .sidebar{width:236px;flex:0 0 236px;background:linear-gradient(180deg,#12905f 0%,#0c6f4a 100%);
+    color:#fff;padding:24px 16px 18px;display:flex;flex-direction:column;
+    position:sticky;top:0;height:100vh;overflow-y:auto}
+  .sidebar::-webkit-scrollbar{width:0}
+  .brand{display:flex;align-items:center;gap:11px;padding:2px 8px 22px}
+  .brand-icon{width:40px;height:40px;border-radius:12px;flex:none;
+    background:rgba(255,255,255,.18);display:grid;place-items:center}
+  .brand-icon svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.7}
+  .brand-text{font-size:14.5px;font-weight:700;line-height:1.15;letter-spacing:.2px}
+  .brand-text span{display:block;font-size:11.5px;font-weight:500;opacity:.82;letter-spacing:.3px}
+
+  .nav{display:flex;flex-direction:column;gap:4px}
+  .nav-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    padding:10px 12px;border-radius:10px;border:0;background:transparent;
+    color:rgba(255,255,255,.78);font-size:13.5px;font-weight:500;cursor:pointer;
+    transition:background .15s,color .15s,box-shadow .15s}
+  .nav-item svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;
+    stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+  .nav-item:hover{background:rgba(255,255,255,.12);color:#fff}
+  .nav-item.active{background:rgba(255,255,255,.18);color:#fff;font-weight:600;
+    box-shadow:inset 3px 0 0 #fff}
+
+  .side-info{margin-top:auto;margin-bottom:12px;padding:12px;border-radius:12px;
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);font-size:12px}
+  .side-info h4{margin:0 0 8px;font-size:12.5px;font-weight:700;letter-spacing:.2px}
+  .side-info-row{display:flex;justify-content:space-between;padding:3px 0;opacity:.85}
+  .side-info-row b{font-weight:600}
+
+  .logout-btn{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;
+    border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);
+    color:#fff;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s}
+  .logout-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+  .logout-btn:hover{background:rgba(255,255,255,.22)}
+
+  /* ============ MAIN ============ */
+  .main{flex:1;min-width:0;padding:18px 20px 28px;display:flex;flex-direction:column;gap:16px}
+
+  .topbar{background:#fff;border-radius:16px;padding:14px 18px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    box-shadow:0 2px 10px rgba(16,24,40,.05)}
+  .topbar h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.2px}
+  .topbar .sub{margin:2px 0 0;font-size:12px;color:#8b98a8;font-weight:500}
+  .topbar-right{display:flex;align-items:center;gap:14px}
+
+  .search{display:flex;align-items:center;gap:9px;background:#f4f6f9;border-radius:10px;
+    padding:9px 14px;min-width:280px;border:1px solid #eef1f6;transition:border-color .15s,background .15s}
+  .search:focus-within{background:#fff;border-color:#c9d6e4}
+  .search svg{width:16px;height:16px;stroke:#8b98a8;fill:none;stroke-width:1.9;flex:none}
+  .search input{border:0;outline:0;background:transparent;font-size:12.5px;width:100%;color:#1b2430}
+  .search input::placeholder{color:#9aa7b7}
+
+  .profile{position:relative;display:flex;align-items:center;gap:6px;cursor:pointer;
+    padding:4px;border-radius:10px;transition:background .15s}
+  .profile:hover{background:#f4f6f9}
+  .avatar{width:34px;height:34px;border-radius:50%;background:#0d5a9e;color:#fff;
+    display:grid;place-items:center;font-size:12px;font-weight:700;letter-spacing:.3px}
+  .profile .chev{width:14px;height:14px;stroke:#8b98a8;fill:none;stroke-width:2}
+  .dropdown{position:absolute;top:46px;right:0;width:228px;background:#fff;border-radius:14px;
+    box-shadow:0 14px 40px rgba(16,24,40,.18);border:1px solid #eef1f6;padding:8px;
+    opacity:0;transform:translateY(-6px);pointer-events:none;transition:.16s;z-index:50}
+  .dropdown.show{opacity:1;transform:translateY(0);pointer-events:auto}
+  .dd-head{padding:10px 10px 12px;border-bottom:1px solid #f1f4f8;margin-bottom:6px}
+  .dd-head b{display:block;font-size:13px}
+  .dd-head span{font-size:11px;color:#8b98a8}
+  .dd-item{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:0;
+    background:transparent;border-radius:9px;font-size:13px;color:#1b2430;cursor:pointer;
+    text-align:left;transition:background .15s}
+  .dd-item:hover{background:#f4f6f9}
+  .dd-item.danger{color:#dc3f31}
+  .dd-item svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+
+  /* ============ VIEWS ============ */
+  .view{display:none;flex-direction:column;gap:16px}
+  .view.active{display:flex}
+
+  /* ============ KPI CARDS ============ */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .kpi{border-radius:16px;padding:18px 20px;min-height:104px;display:flex;flex-direction:column;
+    justify-content:center;box-shadow:0 2px 10px rgba(16,24,40,.05)}
+  .kpi-label{font-size:12.5px;font-weight:600;opacity:.85;margin-bottom:8px}
+  .kpi-value{font-size:27px;font-weight:700;letter-spacing:-.6px;line-height:1}
+  .kpi-foot{font-size:11px;margin-top:7px;opacity:.6;font-weight:500}
+  .kpi.orange{background:linear-gradient(135deg,#ff8f52,#f2601f);color:#fff}
+  .kpi.peach{background:#f8c9b0;color:#3d2417}
+  .kpi.cream{background:#f2ecc6;color:#3b3a1e}
+  .kpi.blue{background:linear-gradient(135deg,#1270b8,#0a4a83);color:#fff}
+
+  /* ============ GRID / CARDS ============ */
+  .grid{display:grid;gap:16px}
+  .grid-1{grid-template-columns:1.95fr 1.05fr 1.15fr}
+  .grid-2{grid-template-columns:1.55fr 1.45fr}
+
+  .card{background:#fff;border-radius:16px;padding:18px;min-width:0;
+    box-shadow:0 2px 10px rgba(16,24,40,.05);display:flex;flex-direction:column}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .card-head h2{margin:0;font-size:15px;font-weight:700;letter-spacing:-.1px}
+  .card-head .muted{font-size:11.5px;color:#8b98a8;font-weight:500}
+
+  /* --- Trend chart --- */
+  .legend-inline{display:flex;align-items:center;gap:12px;font-size:10.5px;color:#8b98a8;font-weight:600}
+  .legend-inline i{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px}
+  .pill{font-size:11px;color:#5b6b7d;background:#f4f6f9;border-radius:8px;padding:5px 10px;font-weight:600}
+
+  .trend-wrap{display:flex;gap:10px}
+  .ylabels{width:44px;height:210px;display:flex;flex-direction:column;justify-content:space-between;
+    font-size:10px;color:#94a3b8;text-align:right;font-weight:500;flex:none}
+  .trend-right{flex:1;min-width:0}
+  .plot{height:210px;display:flex;align-items:flex-end;gap:9px;
+    background-image:linear-gradient(to top,#eaeff5 1px,transparent 1px);
+    background-size:100% 25%}
+  .bar-group{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px;
+    position:relative;border-radius:6px 6px 0 0;transition:background .15s}
+  .bar-group:hover{background:rgba(13,90,158,.05)}
+  .bar-group.current{background:rgba(18,135,92,.07)}
+  .bar{width:8px;border-radius:4px 4px 2px 2px;transition:height .4s ease}
+  .bar.b-mrr{background:linear-gradient(180deg,#1a72b8,#0d5a9e)}
+  .bar.b-sales{background:linear-gradient(180deg,#f8c9b0,#e8a982)}
+  .xaxis{display:flex;gap:9px;margin-top:8px}
+  .xaxis span{flex:1;text-align:center;font-size:10.5px;color:#94a3b8;font-weight:500}
+  .xaxis span.current{color:#0d5a9e;font-weight:700}
+
+  /* --- Donut --- */
+  .donut-wrap{position:relative;display:grid;place-items:center;padding:6px 0 12px}
+  .donut{width:172px;height:172px;transform:rotate(-90deg)}
+  .donut-center{position:absolute;text-align:center;line-height:1.15}
+  .donut-center b{font-size:23px;font-weight:700;letter-spacing:-.5px;display:block}
+  .donut-center span{font-size:10px;color:#8b98a8;font-weight:600}
+  .donut-legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .donut-legend li{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#5b6b7d;font-weight:500}
+  .dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+
+  /* --- Transactions preview --- */
+  .tx-list{display:flex;flex-direction:column;max-height:236px;overflow-y:auto;padding-right:2px}
+  .tx-list::-webkit-scrollbar{width:5px}
+  .tx-list::-webkit-scrollbar-thumb{background:#e2e8f0;border-radius:10px}
+  .tx-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f3f6f9}
+  .tx-row:last-child{border-bottom:0}
+  .tx-avatar{width:28px;height:28px;border-radius:50%;color:#fff;display:grid;place-items:center;
+    font-size:11px;font-weight:700;flex:none}
+  .tx-main{flex:1;min-width:0}
+  .tx-name{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tx-date{font-size:10.5px;color:#94a3b8;font-weight:500}
+  .tx-amt{font-size:11px;font-weight:700;padding:4px 8px;border-radius:7px;white-space:nowrap}
+  .tx-amt.pos{background:#e2f5ec;color:#0f7a54}
+  .tx-amt.neg{background:#fdf3c9;color:#a16207}
+
+  .btn-primary{width:100%;margin-top:auto;padding:11px;border-radius:10px;border:0;cursor:pointer;
+    background:linear-gradient(180deg,#ff8f52,#f2601f);color:#fff;font-size:13px;font-weight:600;
+    transition:filter .15s}
+  .btn-primary:hover{filter:brightness(1.06)}
+
+  .empty{font-size:12.5px;color:#94a3b8;padding:22px 0;text-align:center}
+
+  /* ============ FILTERS ============ */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:14px}
+  .field{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .field label{font-size:10px;font-weight:700;color:#8b98a8;text-transform:uppercase;letter-spacing:.4px}
+  .field input,.field select{padding:9px 12px;border:1px solid #e3e9f0;border-radius:9px;
+    font-size:12.5px;background:#fff;color:#1b2430;outline:none;font-family:inherit;width:100%}
+  .field input:focus,.field select:focus{border-color:#9dc2e0;box-shadow:0 0 0 3px rgba(13,90,158,.08)}
+  .field.grow{flex:1;min-width:200px}
+
+  .btn-add{padding:10px 16px;border-radius:10px;border:0;white-space:nowrap;
+    background:linear-gradient(180deg,#ff8f52,#f2601f);color:#fff;font-size:12.5px;font-weight:700;
+    cursor:pointer;transition:filter .15s}
+  .btn-add:hover{filter:brightness(1.06)}
+
+  /* ============ TABLES ============ */
+  .table-wrap{overflow:auto;border-radius:12px;border:1px solid #eef1f6;max-height:520px}
+  .table-wrap::-webkit-scrollbar{width:7px;height:7px}
+  .table-wrap::-webkit-scrollbar-thumb{background:#dfe6ee;border-radius:10px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;
+    color:#94a3b8;font-weight:700;padding:11px 14px;background:#f8fafc;
+    border-bottom:1px solid #eef1f6;position:sticky;top:0;z-index:1;white-space:nowrap}
+  td{padding:11px 14px;border-bottom:1px solid #f3f6f9;color:#334155;vertical-align:middle}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#f8fafc}
+  .cell-name{font-weight:600;color:#1b2430}
+  .cell-sub{font-size:10.5px;color:#94a3b8;font-weight:500}
+  .mono{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#64748b}
+  .amt-pos{font-weight:700;color:#0f7a54}
+  .amt-pend{font-weight:700;color:#a16207}
+
+  .action-btn{background:#e6effa;color:#0d5a9e;border:0;border-radius:7px;
+    padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .action-btn:hover{background:#d4e4f7}
+
+  /* ============ STAT STRIP ============ */
+  .stat-strip{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .stat{background:#fff;border-radius:12px;padding:12px 16px;
+    box-shadow:0 2px 10px rgba(16,24,40,.05);flex:1;min-width:150px;
+    border-left:4px solid #eef1f6}
+  .stat .l{font-size:10.5px;color:#8b98a8;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+  .stat .v{font-size:19px;font-weight:700;letter-spacing:-.4px;margin-top:4px}
+  .stat.blue{border-left-color:#0d5a9e}
+  .stat.green{border-left-color:#12875c}
+  .stat.orange{border-left-color:#f2601f}
+  .stat.cream{border-left-color:#e6dea6}
+
+  /* ============ REPORT CHART ============ */
+  .rchart{display:flex;align-items:flex-end;gap:10px;height:190px;padding:18px 4px 0}
+  .rbar-wrap{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+    height:100%;gap:6px;min-width:0}
+  .rbar{width:100%;max-width:36px;background:linear-gradient(180deg,#1a72b8,#0d5a9e);
+    border-radius:6px 6px 2px 2px;transition:height .4s;position:relative;min-height:2px}
+  .rbar span{position:absolute;top:-17px;left:50%;transform:translateX(-50%);
+    font-size:9.5px;color:#8b98a8;font-weight:700;white-space:nowrap}
+  .rlabel{font-size:10.5px;color:#94a3b8;font-weight:600}
+
+  /* ============ SETTINGS ============ */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form-grid .full{grid-column:1/-1}
+
+  .service-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f3f6f9}
+  .service-row:last-of-type{border-bottom:0}
+  .service-ico{width:38px;height:38px;border-radius:10px;background:#f4f6f9;
+    display:grid;place-items:center;font-size:18px;flex:none}
+  .service-name{font-size:13.5px;font-weight:700}
+  .service-desc{font-size:11.5px;color:#8b98a8}
+  .service-row .field{width:130px;flex:none}
+
+  .addon-form{display:flex;gap:8px;margin-top:12px}
+  .addon-form input{flex:1;padding:9px 12px;border:1px solid #e3e9f0;border-radius:9px;
+    font-size:12.5px;outline:none;font-family:inherit;min-width:0}
+  .addon-form input:focus{border-color:#9dc2e0;box-shadow:0 0 0 3px rgba(13,90,158,.08)}
+  .addon-form input[type=number]{max-width:100px;flex:none}
+
+  .addon-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f3f6f9}
+  .addon-item:last-child{border-bottom:0}
+  .addon-name{flex:1;font-size:13px;font-weight:600}
+  .addon-price{font-size:12.5px;font-weight:700;color:#0d5a9e}
+  .addon-del{background:#fde8e5;border:0;color:#dc3f31;border-radius:7px;
+    padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer}
+  .addon-del:hover{background:#fbcfc9}
+
+  .toggle-list{display:flex;flex-direction:column;gap:11px}
+  .toggle{display:flex;align-items:center;gap:10px;font-size:13px;color:#334155;cursor:pointer}
+  .toggle input{width:16px;height:16px;accent-color:#12875c;cursor:pointer}
+
+  /* ============ UPDATE VIEW ============ */
+  .update-kv{display:flex;flex-direction:column}
+  .update-kv .kv-row{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;
+    padding:8px 0;border-bottom:1px solid #f3f6f9}
+  .update-kv .kv-row:last-child{border-bottom:0}
+  .update-kv .kv-row span{color:#8b98a8;font-weight:600}
+  .update-kv .kv-row b{font-weight:700}
+  .update-note{font-size:12px;color:#8b98a8;line-height:1.5;margin:14px 0 0}
+
+  /* ============ UPDATE CONFIRM + LOADING ============ */
+  .btn-blue{background:linear-gradient(180deg,#2f6fe0,#1d4fc4);color:#fff}
+  .btn-blue:hover{filter:brightness(1.07)}
+
+  .update-screen{
+    position:fixed;inset:0;z-index:400;background:#00ff00;
+    display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s;
+  }
+  .update-screen.show{opacity:1;pointer-events:auto}
+
+  .update-card{
+    width:min(520px,92vw);background:#fff;border:2px solid #111;border-radius:22px;
+    overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.25);
+  }
+  .update-head{height:46px;background:linear-gradient(90deg,#b3c0ff,#2f58e8);border-bottom:2px solid #111}
+  .update-body{padding:28px 34px 26px;text-align:center}
+
+  .update-spinner{position:relative;width:92px;height:92px;margin:0 auto 16px;
+    animation:spin 1.5s linear infinite}
+  .update-spinner span{position:absolute;left:50%;top:50%;width:13px;height:13px;
+    margin:-6.5px;border-radius:50%;background:#2f58e8}
+  .update-spinner span:nth-child(1){transform:rotate(0deg) translateY(-34px);opacity:1}
+  .update-spinner span:nth-child(2){transform:rotate(45deg) translateY(-34px);opacity:.85}
+  .update-spinner span:nth-child(3){transform:rotate(90deg) translateY(-34px);opacity:.7}
+  .update-spinner span:nth-child(4){transform:rotate(135deg) translateY(-34px);opacity:.55}
+  .update-spinner span:nth-child(5){transform:rotate(180deg) translateY(-34px);opacity:.4}
+  .update-spinner span:nth-child(6){transform:rotate(225deg) translateY(-34px);opacity:.3}
+  .update-spinner span:nth-child(7){transform:rotate(270deg) translateY(-34px);opacity:.2}
+  .update-spinner span:nth-child(8){transform:rotate(315deg) translateY(-34px);opacity:.12}
+  @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+  .update-title{font-size:20px;font-weight:800;letter-spacing:.6px;color:#111;margin-bottom:18px}
+  .update-progress{height:22px;border:2px solid #111;border-radius:999px;padding:2px;background:#fff}
+  .update-fill{height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,#8fb4ff,#2f58e8);transition:width .18s linear}
+  .update-wait{margin-top:14px;font-size:15px;font-weight:700;color:#111;letter-spacing:.3px}
+  .update-close{display:none;margin-top:16px;padding:9px 22px;border-radius:9px;border:0;
+    background:linear-gradient(180deg,#2f6fe0,#1d4fc4);color:#fff;font-size:13px;font-weight:700;
+    cursor:pointer}
+  .update-card.done .update-spinner{display:none}
+  .update-card.done .update-close{display:inline-block}
+
+  /* ============ MODAL ============ */
+  .overlay{position:fixed;inset:0;background:rgba(12,22,33,.55);backdrop-filter:blur(3px);
+    display:flex;align-items:center;justify-content:center;z-index:100;padding:16px;
+    opacity:0;pointer-events:none;transition:opacity .2s}
+  .overlay.show{opacity:1;pointer-events:auto}
+  .modal{width:min(400px,90vw);background:#fff;border-radius:18px;padding:28px 26px 22px;
+    text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.32);transform:scale(.94);
+    transition:transform .2s}
+  .overlay.show .modal{transform:scale(1)}
+  .modal-icon{width:58px;height:58px;border-radius:50%;background:#fde8e5;
+    display:grid;place-items:center;margin:0 auto 16px}
+  .modal-icon svg{width:27px;height:27px;stroke:#dc3f31;fill:none;stroke-width:1.9;
+    stroke-linecap:round;stroke-linejoin:round}
+  .modal-icon.blue{background:#e6effa}
+  .modal-icon.blue svg{stroke:#0d5a9e}
+  .modal h3{margin:0 0 8px;font-size:19px;font-weight:700;letter-spacing:-.2px}
+  .modal p{margin:0 0 22px;font-size:13.5px;color:#6b7b8d;line-height:1.5}
+  .modal-actions{display:flex;gap:12px}
+  .btn{flex:1;padding:12px;border-radius:11px;border:0;font-size:13.5px;font-weight:700;
+    cursor:pointer;transition:.15s}
+  .btn-no{background:#eef1f6;color:#3f4d5e}
+  .btn-no:hover{background:#e3e8ef}
+  .btn-yes{background:linear-gradient(180deg,#e8574a,#d43b2d);color:#fff}
+  .btn-yes:hover{filter:brightness(1.07)}
+  .btn-ok{background:linear-gradient(180deg,#ff8f52,#f2601f);color:#fff}
+  .btn-ok:hover{filter:brightness(1.06)}
+
+  .modal.modal-form{width:min(580px,94vw);text-align:left;padding:24px 26px;max-height:90vh;overflow:auto}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .modal-head h3{margin:0;font-size:18px}
+  .modal-close{background:transparent;border:0;font-size:26px;line-height:1;color:#94a3b8;
+    cursor:pointer;padding:0 4px}
+  .modal-close:hover{color:#334155}
+  .modal-sub{margin:0 0 16px;font-size:12.5px;color:#8b98a8}
+
+  /* ============ LOCK SCREEN ============ */
+  .lock{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;
+    background:linear-gradient(160deg,#12905f 0%,#0a5c40 100%);color:#fff;
+    opacity:0;pointer-events:none;transition:opacity .35s}
+  .lock.show{opacity:1;pointer-events:auto}
+  .lock .lock-icon{width:74px;height:74px;border-radius:22px;background:rgba(255,255,255,.16);
+    display:grid;place-items:center;margin-bottom:6px}
+  .lock .lock-icon svg{width:36px;height:36px;stroke:#fff;fill:none;stroke-width:1.6}
+  .lock h2{margin:0;font-size:24px;font-weight:700;letter-spacing:-.3px}
+  .lock p{margin:0;font-size:13.5px;opacity:.85;max-width:340px;line-height:1.55}
+  .lock button{margin-top:12px;padding:13px 30px;border-radius:12px;border:0;cursor:pointer;
+    background:#fff;color:#0c6f4a;font-size:14px;font-weight:700;transition:transform .15s}
+  .lock button:hover{transform:translateY(-2px)}
+
+  /* ============ TOAST ============ */
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:#1b2430;color:#fff;font-size:12.5px;font-weight:600;
+    padding:11px 20px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);
+    opacity:0;pointer-events:none;transition:.25s;z-index:500}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:1180px){
+    .grid-1{grid-template-columns:1fr 1fr}
+    .grid-1 > section:first-child{grid-column:1 / -1}
+    .grid-2{grid-template-columns:1fr}
+  }
+  @media (max-width:900px){
+    .sidebar{width:74px;flex:0 0 74px;padding:18px 10px}
+    .brand-text,.nav-item span,.side-info,.logout-btn span{display:none}
+    .nav-item{justify-content:center;padding:12px 0}
+    .logout-btn{justify-content:center;padding:12px 0}
+    .kpis{grid-template-columns:1fr 1fr}
+    .search{min-width:0}
+  }
+  @media (max-width:720px){
+    .kpis{grid-template-columns:1fr}
+    .grid-1{grid-template-columns:1fr}
+    .topbar{flex-direction:column;align-items:stretch}
+    .topbar-right{justify-content:space-between}
+    .search{flex:1}
+    .form-grid{grid-template-columns:1fr}
+    .form-grid .full{grid-column:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ==================== SIDEBAR ==================== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 3v9l7.8 4.5M21 12h-9l-4.5 7.8M12 21v-9L4.2 7.5M3 12h9l4.5-7.8"/>
+        </svg>
+      </div>
+      <div class="brand-text">Michel Best<span>Images</span></div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-view="Overview">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Aperçu</span>
+      </button>
+      <button class="nav-item" data-view="Transactions">
+        <svg viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg>
+        <span>Transactions</span>
+      </button>
+      <button class="nav-item" data-view="Customers">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c0-3.4 2.8-6.2 6.2-6.2s6.2 2.8 6.2 6.2"/><path d="M16.2 5.6a3.2 3.2 0 010 6M17 14.4c2.5.9 4.2 3.1 4.2 5.6"/></svg>
+        <span>Clients</span>
+      </button>
+      <button class="nav-item" data-view="Reports">
+        <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg>
+        <span>Rapports</span>
+      </button>
+      <button class="nav-item" data-view="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H3a2 2 0 110-4h.1a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.6 1.6 0 001.8.3H9a1.6 1.6 0 001-1.5V3a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8V9a1.6 1.6 0 001.5 1H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg>
+        <span>Paramètres</span>
+      </button>
+      <button class="nav-item" data-view="Update">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+        <span>Mise à jour</span>
+      </button>
+    </nav>
+
+    <div class="side-info">
+      <h4>Michel Best Images</h4>
+      <div class="side-info-row"><span>Espace de travail</span><b>Pro Studio</b></div>
+      <div class="side-info-row"><span>Période</span><b>Déc 2026</b></div>
+      <div class="side-info-row"><span>Actifs</span><b id="sideAssets">48 912</b></div>
+      <div class="side-info-row"><span>Forfait</span><b>Enterprise</b></div>
+    </div>
+
+    <button class="logout-btn" id="logoutBtn">
+      <svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg>
+      <span>Déconnexion</span>
+    </button>
+  </aside>
+
+  <!-- ==================== MAIN ==================== -->
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">Tableau de bord</h1>
+        <p class="sub" id="pageSub">Michel Best Images · Décembre 2026 · Tous les systèmes opérationnels</p>
+      </div>
+      <div class="topbar-right">
+        <div class="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          <input id="globalSearch" type="text" placeholder="Rechercher transactions, clients, abonnements">
+        </div>
+        <div class="profile" id="profileBtn">
+          <div class="avatar">MB</div>
+          <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          <div class="dropdown" id="profileMenu">
+            <div class="dd-head">
+              <b>Michel Best</b>
+              <span>admin@michelbestimages.com</span>
+            </div>
+            <button class="dd-item" data-action="settings">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>
+              Paramètres
+            </button>
+            <button class="dd-item danger" data-action="logout">
+              <svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg>
+              Déconnexion
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         APERÇU
+         ============================================================ -->
+    <section class="view active" id="view-Overview">
+      <div class="kpis">
+        <div class="kpi orange">
+          <div class="kpi-label">Revenu mensuel (MRR)</div>
+          <div class="kpi-value" id="kpiMrr">0 G</div>
+          <div class="kpi-foot">Décembre 2026 · payé</div>
+        </div>
+        <div class="kpi peach">
+          <div class="kpi-label">Clients actuels</div>
+          <div class="kpi-value" id="kpiCustomers">0</div>
+          <div class="kpi-foot">Décembre 2026</div>
+        </div>
+        <div class="kpi cream">
+          <div class="kpi-label">Clients actifs</div>
+          <div class="kpi-value" id="kpiActive">0%</div>
+          <div class="kpi-foot">Décembre 2026</div>
+        </div>
+        <div class="kpi blue">
+          <div class="kpi-label">Taux d'attrition</div>
+          <div class="kpi-value" id="kpiChurn">0%</div>
+          <div class="kpi-foot">Décembre 2026</div>
+        </div>
+      </div>
+
+      <div class="grid grid-1">
+        <section class="card">
+          <div class="card-head">
+            <h2>Tendance</h2>
+            <div class="legend-inline">
+              <span><i style="background:#0d5a9e"></i>Payé</span>
+              <span><i style="background:#e8a982"></i>En attente</span>
+              <span class="pill">2026</span>
+            </div>
+          </div>
+          <div class="trend-wrap">
+            <div class="ylabels" id="ylabels"></div>
+            <div class="trend-right">
+              <div class="plot" id="plot"></div>
+              <div class="xaxis" id="xaxis"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Ventes</h2>
+            <span class="pill">2026</span>
+          </div>
+          <div class="donut-wrap">
+            <svg class="donut" viewBox="0 0 42 42" id="donutSvg"></svg>
+            <div class="donut-center">
+              <b id="donutTotal">0 G</b>
+              <span id="donutSub">Revenu total</span>
+            </div>
+          </div>
+          <ul class="donut-legend" id="donutLegend"></ul>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Transactions</h2>
+            <span class="muted">Récentes</span>
+          </div>
+          <div class="tx-list" id="txPreview"></div>
+          <button class="btn-primary" id="viewAllTx">Voir toutes les transactions</button>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TRANSACTIONS
+         ============================================================ -->
+    <section class="view" id="view-Transactions">
+      <div class="card">
+        <div class="card-head">
+          <h2>Toutes les transactions</h2>
+          <button class="btn-add" id="addTxBtn">+ Ajouter transaction</button>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat blue"><div class="l">Montant total</div><div class="v" id="txTotal">0 G</div></div>
+          <div class="stat green"><div class="l">Payé</div><div class="v" id="txPaid">0 G</div></div>
+          <div class="stat orange"><div class="l">En attente</div><div class="v" id="txPending">0 G</div></div>
+          <div class="stat cream"><div class="l">Enregistrements</div><div class="v" id="txCount">0</div></div>
+        </div>
+
+        <div class="filters">
+          <div class="field grow">
+            <label>Rechercher</label>
+            <input id="txSearch" placeholder="Client, méthode ou montant…">
+          </div>
+          <div class="field"><label>De</label><input type="date" id="txFrom"></div>
+          <div class="field"><label>À</label><input type="date" id="txTo"></div>
+          <div class="field">
+            <label>Statut</label>
+            <select id="txStatus">
+              <option>Tous</option><option>Payé</option><option>En attente</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Service</label>
+            <select id="txService">
+              <option>Tous</option><option>Photographie</option><option>Vidéo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Client</th><th>Service</th><th>Date</th><th>Méthode</th>
+                <th style="text-align:right">Montant</th><th>Statut</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CLIENTS
+         ============================================================ -->
+    <section class="view" id="view-Customers">
+      <div class="card">
+        <div class="card-head">
+          <h2>Tous les clients</h2>
+          <button class="btn-add" id="addCustomerBtn">+ Ajouter client</button>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat blue"><div class="l">Total clients</div><div class="v" id="custTotal">0</div></div>
+          <div class="stat green"><div class="l">Actifs</div><div class="v" id="custActive">0</div></div>
+          <div class="stat orange"><div class="l">Photographie</div><div class="v" id="custPhoto">0</div></div>
+          <div class="stat cream"><div class="l">Vidéo</div><div class="v" id="custVideo">0</div></div>
+        </div>
+
+        <div class="filters">
+          <div class="field grow">
+            <label>Rechercher</label>
+            <input id="custSearch" placeholder="Nom, email ou téléphone…">
+          </div>
+          <div class="field"><label>De</label><input type="date" id="custFrom"></div>
+          <div class="field"><label>À</label><input type="date" id="custTo"></div>
+          <div class="field">
+            <label>Service</label>
+            <select id="custService">
+              <option>Tous</option><option>Photographie</option><option>Vidéo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Statut</label>
+            <select id="custStatus">
+              <option>Tous</option><option>Actif</option><option>Inactif</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Client</th><th>Email</th><th>Téléphone</th>
+                <th>Service</th><th>Inscrit le</th>
+                <th style="text-align:right">Montant total</th>
+                <th>Paiement</th><th>Statut</th>
+              </tr>
+            </thead>
+            <tbody id="custTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         RAPPORTS
+         ============================================================ -->
+    <section class="view" id="view-Reports">
+      <div class="card">
+        <div class="card-head">
+          <h2>Rapports</h2>
+          <div class="chips" style="margin:0;display:flex;gap:8px">
+            <button class="chip" data-range="dec">Décembre 2026</button>
+            <button class="chip" data-range="q4">T4 2026</button>
+            <button class="chip active" data-range="year">Année 2026 complète</button>
+          </div>
+        </div>
+
+        <div class="filters">
+          <div class="field"><label>De</label><input type="date" id="repFrom" value="2026-01-01"></div>
+          <div class="field"><label>À</label><input type="date" id="repTo" value="2026-12-31"></div>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat blue"><div class="l">Revenus (payés)</div><div class="v" id="repRevenue">0 G</div></div>
+          <div class="stat orange"><div class="l">En attente</div><div class="v" id="repPending">0 G</div></div>
+          <div class="stat green"><div class="l">Réservations</div><div class="v" id="repBookings">0</div></div>
+          <div class="stat cream"><div class="l">Panier moyen</div><div class="v" id="repAvg">0 G</div></div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <section class="card">
+          <div class="card-head"><h2>Revenus par mois</h2><span class="muted" id="repRangeLabel">2026</span></div>
+          <div class="rchart" id="repChart"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Répartition par service</h2></div>
+          <div class="table-wrap" style="max-height:none">
+            <table>
+              <thead>
+                <tr><th>Service</th><th style="text-align:right">Réservations</th>
+                    <th style="text-align:right">Revenus</th><th style="text-align:right">Part</th></tr>
+              </thead>
+              <tbody id="repServiceBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-head"><h2>Meilleurs clients</h2><span class="muted">Par revenus payés</span></div>
+        <div class="table-wrap" style="max-height:none">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Client</th><th>Service</th>
+                  <th style="text-align:right">Réservations</th><th style="text-align:right">Revenus</th></tr>
+            </thead>
+            <tbody id="repTopBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         PARAMÈTRES
+         ============================================================ -->
+    <section class="view" id="view-Settings">
+      <div class="grid grid-2">
+        <section class="card">
+          <div class="card-head"><h2>Profil de l'entreprise</h2></div>
+          <div class="form-grid">
+            <div class="field full"><label>Nom de l'entreprise</label><input id="setName" value="Michel Best Images"></div>
+            <div class="field"><label>Email</label><input id="setEmail" value="hello@michelbestimages.com"></div>
+            <div class="field"><label>Téléphone</label><input id="setPhone" value="34 56 7890"></div>
+            <div class="field full"><label>Adresse du studio</label><input id="setAddr" value="42 Lens Street, Brooklyn, NY 11201"></div>
+          </div>
+          <button class="btn-add" id="saveProfile" style="margin-top:14px">Enregistrer le profil</button>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Réinitialisation du mot de passe</h2><span class="muted">Sécurité du compte</span></div>
+          <div class="form-grid">
+            <div class="field full"><label>Mot de passe actuel</label><input id="pwCurrent" type="password" placeholder="••••••••"></div>
+            <div class="field"><label>Nouveau mot de passe</label><input id="pwNew" type="password" placeholder="Min. 8 caractères"></div>
+            <div class="field"><label>Confirmer le nouveau</label><input id="pwConfirm" type="password" placeholder="Répéter le nouveau"></div>
+          </div>
+          <button class="btn-add" id="resetPassword" style="margin-top:14px">Mettre à jour le mot de passe</button>
+        </section>
+      </div>
+
+      <div class="grid grid-2">
+        <section class="card">
+          <div class="card-head"><h2>Services et tarifs</h2><span class="muted">2 services principaux</span></div>
+          <div class="service-row">
+            <div class="service-ico">📷</div>
+            <div style="flex:1;min-width:0">
+              <div class="service-name">Photographie</div>
+              <div class="service-desc">Shooting photo, événements, portraits</div>
+            </div>
+            <div class="field"><label>Prix de base (G)</label><input id="pricePhoto" type="number" value="85000"></div>
+          </div>
+          <div class="service-row">
+            <div class="service-ico">🎥</div>
+            <div style="flex:1;min-width:0">
+              <div class="service-name">Vidéo</div>
+              <div class="service-desc">Production vidéo, reels, publicités</div>
+            </div>
+            <div class="field"><label>Prix de base (G)</label><input id="priceVideo" type="number" value="145000"></div>
+          </div>
+          <button class="btn-add" id="savePrices" style="margin-top:14px">Enregistrer les tarifs</button>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Options personnalisées</h2><span class="muted">Tout ajout supplémentaire</span></div>
+          <div id="addonsList"></div>
+          <div class="addon-form">
+            <input id="addonName" placeholder="ex. Couverture drone">
+            <input id="addonPrice" type="number" placeholder="Prix (G)" min="0">
+            <button class="btn-add" id="addAddon">+ Ajouter</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-head"><h2>Notifications</h2></div>
+        <div class="toggle-list">
+          <label class="toggle"><input type="checkbox" checked><span>Alertes nouvelles réservations</span></label>
+          <label class="toggle"><input type="checkbox" checked><span>Paiement reçu</span></label>
+          <label class="toggle"><input type="checkbox"><span>Résumé hebdomadaire par email</span></label>
+          <label class="toggle"><input type="checkbox" checked><span>Rappels de rendez-vous</span></label>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         MISE À JOUR
+         ============================================================ -->
+    <section class="view" id="view-Update">
+      <div class="grid grid-2">
+        <section class="card">
+          <div class="card-head">
+            <h2>Mise à jour du système</h2>
+            <span class="pill" id="updateVersionPill">v1.4.2</span>
+          </div>
+          <div class="update-kv">
+            <div class="kv-row"><span>Version actuelle</span><b id="currentVersion">v1.4.2</b></div>
+            <div class="kv-row"><span>Dernière version</span><b>v1.5.0</b></div>
+            <div class="kv-row"><span>Dernière vérification</span><b>20 décembre 2026</b></div>
+            <div class="kv-row"><span>Canal</span><b>Stable</b></div>
+          </div>
+          <p class="update-note">Cette mise à jour améliore les performances, corrige des bugs et ajoute de nouvelles options de paiement.</p>
+          <button class="btn-add" id="installUpdateBtn" style="margin-top:16px">Installer la mise à jour</button>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Historique des mises à jour</h2></div>
+          <div class="update-kv">
+            <div class="kv-row"><span>v1.5.0</span><b>Décembre 2026 · Performances & paiements</b></div>
+            <div class="kv-row"><span>v1.4.2</span><b>Novembre 2026 · Corrections clients</b></div>
+            <div class="kv-row"><span>v1.4.0</span><b>Octobre 2026 · Rapports améliorés</b></div>
+            <div class="kv-row"><span>v1.3.5</span><b>Septembre 2026 · Sécurité</b></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ==================== DÉCONNEXION CONFIRM ==================== -->
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 9v5"/><path d="M12 17.5h.01"/><path d="M10.3 3.9L2.6 17.2A2 2 0 004.3 20.2h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+    </div>
+    <h3>Êtes-vous sûr ?</h3>
+    <p>Vous êtes sur le point de vous déconnecter de <b>Michel Best Images</b>. Toutes les modifications non enregistrées seront perdues.</p>
+    <div class="modal-actions">
+      <button class="btn btn-no" id="noBtn">Non</button>
+      <button class="btn btn-yes" id="yesBtn">Oui</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MISE À JOUR CONFIRM ==================== -->
+<div class="overlay" id="updateConfirmOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-icon blue">
+      <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+    </div>
+    <h3>Mise à jour disponible</h3>
+    <p>Voulez-vous installer la mise à jour <b>v1.5.0</b> maintenant ?</p>
+    <div class="modal-actions">
+      <button class="btn btn-no" id="updNo">Non</button>
+      <button class="btn btn-blue" id="updYes">Oui</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== APP MODAL ==================== -->
+<div class="overlay" id="appModal">
+  <div class="modal modal-form" id="appModalContent"></div>
+</div>
+
+<!-- ==================== ÉCRAN DE MISE À JOUR ==================== -->
+<div class="update-screen" id="updateScreen">
+  <div class="update-card" id="updateCard">
+    <div class="update-head"></div>
+    <div class="update-body">
+      <div class="update-spinner" id="updateSpinner">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="update-title" id="updateTitle">MISE À JOUR</div>
+      <div class="update-progress"><div class="update-fill" id="updateFill"></div></div>
+      <div class="update-wait" id="updateWait">VEUILLEZ PATIENTER ( 0% )</div>
+      <button class="update-close" id="updateClose">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LOCK SCREEN ==================== -->
+<div class="lock" id="lockScreen">
+  <div class="lock-icon">
+    <svg viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 3v9l7.8 4.5M21 12h-9l-4.5 7.8M12 21v-9L4.2 7.5M3 12h9l4.5-7.8"/>
+    </svg>
+  </div>
+  <h2>Vous avez été déconnecté</h2>
+  <p>Votre session pour <b>Michel Best Images</b> s'est terminée en toute sécurité. À bientôt !</p>
+  <button id="signBackIn">Se reconnecter</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =========================================================
+     0. HELPERS
+     ========================================================= */
+  const $  = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const rnd  = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+  const MONTHS = ['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'];
+  const PAYMENT_METHODS = ['Espèces','Moncash','Natcash','Compte bancaire'];
+  const SERVICES = ['Photographie','Vidéo'];
+
+  function fmtNum(n) {
+    return Number(n).toLocaleString('fr-FR');
+  }
+  function money(n) {
+    return fmtNum(Math.round(n)) + ' G';
+  }
+  function moneyK(n) {
+    if (n >= 1e6) return (n / 1e6).toFixed(2).replace('.', ',') + ' M G';
+    if (n >= 1000) return (n / 1000).toFixed(1).replace('.', ',') + ' k G';
+    return fmtNum(n) + ' G';
+  }
+  function fmtDate(iso) {
+    if (!iso) return '—';
+    const [y, m, d] = iso.split('-');
+    return (+d) + ' ' + MONTHS[+m - 1] + '. ' + y;
+  }
+  function randomDate2026() {
+    const m = rnd(0, 11);
+    const dim = new Date(2026, m + 1, 0).getDate();
+    return '2026-' + pad2(m + 1) + '-' + pad2(rnd(1, Math.min(dim, 28)));
+  }
+  function haitiPhone() {
+    const prefixes = ['34','35','36','37','38','39','41','42','43','44','45','46','47','48','49','31','32','33','22','28'];
+    return pick(prefixes) + ' ' + pad2(rnd(10,99)) + ' ' + pad2(rnd(10,99)) + ' ' + pad2(rnd(10,99));
+  }
+  function normalizePhone(input) {
+    const digits = String(input).replace(/\D/g, '');
+    if (digits.length === 8) {
+      return digits.slice(0,2) + ' ' + digits.slice(2,4) + ' ' + digits.slice(4,6) + ' ' + digits.slice(6,8);
+    }
+    return String(input).trim();
+  }
+
+  /* =========================================================
+     1. STATE
+     ========================================================= */
+  const state = {
+    customers: [],
+    transactions: [],
+    addons: [
+      { id: 1, name: 'Couverture drone', price: 45000 },
+      { id: 2, name: 'Montage le jour même', price: 30000 }
+    ],
+    churn: rnd(1, 4),
+    assets: rnd(46000, 52000),
+    globalSearch: '',
+    currentView: 'Overview',
+    txFilters: { q: '', from: '', to: '', status: 'Tous', service: 'Tous' },
+    custFilters: { q: '', from: '', to: '', service: 'Tous', status: 'Tous' },
+    reportFilters: { from: '2026-01-01', to: '2026-12-31' },
+    version: 'v1.4.2',
+    updateTimer: null
+  };
+
+  let idSeq = 1;
+
+  /* =========================================================
+     2. DATA GENERATION
+     ========================================================= */
+  const FIRST = ['Jean','Marie','Pierre','Nadège','Stevens','Widner','Fedline','Ricardo',
+                 'Eunyson','Shirley','Madison','Olivia','Marcus','Priya','Diego','Amara',
+                 'Yuki','Nora','Tobias','Elena','Kwame','Sofia','Hannah','Isaac',
+                 'Liam','Chloé','Noah','Zara','Ethan','Leah','Omar','Inès','Félix','Maya'];
+
+  const LAST  = ['Reed','Hughes','Bennett','Carter','Foster','Nguyen','Silva','Brooks','Diaz','Patel',
+                 'Klein','Moore','Hayes','Owens','Barker','Rossi','Mensah','Lindqvist','Turner','Vega',
+                 'Walsh','Kim','Ortiz','Novak','Grant','Ali','Fischer','Moreau','Sato','Brennan',
+                 'Jean-Baptiste','Saint-Louis','Célestin','Pierre-Louis','Joseph'];
+
+  const AV_COLORS = ['#0d5a9e','#12875c','#c2410c','#7c3aed','#be185d','#0891b2','#b45309','#0f766e'];
+
+  function makeCustomers(n) {
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const f = pick(FIRST), l = pick(LAST);
+      out.push({
+        id: idSeq++,
+        name: f + ' ' + l,
+        email: (f + '.' + l).toLowerCase().replace(/[^a-z.]/g,'') + rnd(1, 99) + '@' +
+               pick(['gmail.com','outlook.com','yahoo.com','icloud.com','michelbestimages.com']),
+        phone: haitiPhone(),
+        service: pick(SERVICES),
+        date: randomDate2026(),
+        status: Math.random() > 0.2 ? 'Actif' : 'Inactif'
+      });
+    }
+    return out;
+  }
+
+  function makeTransactionsForCustomers(customers) {
+    const out = [];
+    customers.forEach((c) => {
+      const count = rnd(1, 3);
+      for (let i = 0; i < count; i++) {
+        out.push({
+          id: idSeq++,
+          customerId: c.id,
+          customerName: c.name,
+          service: c.service,
+          date: randomDate2026(),
+          amount: rnd(15, 220) * 1000 + rnd(0, 9) * 100,
+          method: pick(PAYMENT_METHODS),
+          status: Math.random() > 0.32 ? 'Payé' : 'En attente'
+        });
+      }
+    });
+    // Add December 2026 paid transactions to make the current month lively
+    for (let i = 0; i < 28; i++) {
+      const c = pick(customers);
+      out.push({
+        id: idSeq++,
+        customerId: c.id,
+        customerName: c.name,
+        service: c.service,
+        date: '2026-12-' + pad2(rnd(1, 28)),
+        amount: rnd(45, 160) * 1000 + rnd(0, 9) * 100,
+        method: pick(PAYMENT_METHODS),
+        status: 'Payé'
+      });
+    }
+    return out.sort((a, b) => b.date.localeCompare(a.date));
+  }
+
+  /* =========================================================
+     3. AGGREGATION HELPERS
+     ========================================================= */
+  function monthlyStats() {
+    const out = MONTHS.map((m, i) => ({ m, idx: i, paid: 0, pending: 0, count: 0 }));
+    state.transactions.forEach((t) => {
+      const mi = +t.date.split('-')[1] - 1;
+      if (t.status === 'Payé') out[mi].paid += t.amount;
+      else out[mi].pending += t.amount;
+      out[mi].count++;
+    });
+    return out;
+  }
+
+  function customerSummary(customerId) {
+    const list = state.transactions.filter((t) => t.customerId === customerId);
+    const total = list.reduce((s, t) => s + t.amount, 0);
+    const pending = list.filter((t) => t.status === 'En attente').reduce((s, t) => s + t.amount, 0);
+    const paid = total - pending;
+    return {
+      count: list.length,
+      total,
+      paid,
+      pending,
+      hasPending: list.some((t) => t.status === 'En attente')
+    };
+  }
+
+  /* =========================================================
+     4. APERÇU RENDER
+     ========================================================= */
+  function renderOverview() {
+    const ms = monthlyStats();
+    const dec = ms[11];
+
+    $('#kpiMrr').textContent = moneyK(dec.paid);
+    $('#kpiCustomers').textContent = fmtNum(state.customers.length);
+
+    const active = state.customers.filter((c) => c.status === 'Actif').length;
+    $('#kpiActive').textContent = Math.round(active / Math.max(state.customers.length, 1) * 100) + '%';
+    $('#kpiChurn').textContent = state.churn + '%';
+
+    renderTrend(ms);
+    renderDonut();
+    renderTxPreview();
+  }
+
+  function renderTrend(ms) {
+    const max = Math.max(...ms.map((m) => Math.max(m.paid, m.pending)), 1);
+    const ceil = Math.max(1000, Math.ceil(max / 1000) * 1000);
+
+    $('#plot').innerHTML = ms.map((m, i) => `
+      <div class="bar-group${i === 11 ? ' current' : ''}"
+           title="${m.m} 2026 · Payé ${money(m.paid)} · En attente ${money(m.pending)}">
+        <div class="bar b-mrr"   style="height:${(m.paid / ceil * 100).toFixed(1)}%"></div>
+        <div class="bar b-sales" style="height:${(m.pending / ceil * 100).toFixed(1)}%"></div>
+      </div>`).join('');
+
+    $('#xaxis').innerHTML = ms.map((m, i) =>
+      `<span class="${i === 11 ? 'current' : ''}">${m.m}</span>`).join('');
+
+    const labels = [1, 0.75, 0.5, 0.25, 0].map((f) => moneyK(ceil * f));
+    $('#ylabels').innerHTML = labels.map((l) => `<span>${l}</span>`).join('');
+  }
+
+  function renderDonut() {
+    const paidRows = state.transactions.filter((t) => t.status === 'Payé');
+    const photo   = paidRows.filter((t) => t.service === 'Photographie').reduce((s, t) => s + t.amount, 0);
+    const video   = paidRows.filter((t) => t.service === 'Vidéo').reduce((s, t) => s + t.amount, 0);
+    const pending = state.transactions.filter((t) => t.status === 'En attente').reduce((s, t) => s + t.amount, 0);
+
+    const total = photo + video + pending || 1;
+
+    const segs = [
+      { label: 'Photographie', v: photo / total * 100, color: '#12875c' },
+      { label: 'Vidéo',        v: video / total * 100, color: '#f8c9b0' },
+      { label: 'En attente',   v: pending / total * 100, color: '#f0e9c2' }
+    ];
+
+    let acc = 0, circles = '';
+    segs.forEach((s) => {
+      if (s.v <= 0) return;
+      const len = Math.max(s.v - 1.6, 0.4);
+      circles += `<circle cx="21" cy="21" r="15.915" fill="none" stroke="${s.color}"
+                    stroke-width="5.2"
+                    stroke-dasharray="${len.toFixed(2)} ${(100 - len).toFixed(2)}"
+                    stroke-dashoffset="${(25 - acc).toFixed(2)}"/>`;
+      acc += s.v;
+    });
+
+    $('#donutSvg').innerHTML =
+      `<circle cx="21" cy="21" r="15.915" fill="none" stroke="#f1f4f8" stroke-width="5.2"/>` + circles;
+
+    $('#donutTotal').textContent = moneyK(total);
+    $('#donutLegend').innerHTML = segs.filter((s) => s.v > 0).map((s) =>
+      `<li><span class="dot" style="background:${s.color}"></span>${s.label} · ${s.v.toFixed(0)}%</li>`
+    ).join('');
+  }
+
+  function renderTxPreview() {
+    const rows = state.transactions.slice(0, 7);
+    const wrap = $('#txPreview');
+
+    if (!rows.length) {
+      wrap.innerHTML = '<div class="empty">Aucune transaction pour le moment.</div>';
+      return;
+    }
+
+    wrap.innerHTML = rows.map((t) => `
+      <div class="tx-row">
+        <div class="tx-avatar" style="background:${AV_COLORS[t.id % AV_COLORS.length]}">${t.customerName[0]}</div>
+        <div class="tx-main">
+          <div class="tx-name">${t.customerName}</div>
+          <div class="tx-date">${fmtDate(t.date)} · ${t.service}</div>
+        </div>
+        <div class="tx-amt ${t.status === 'Payé' ? 'pos' : 'neg'}">
+          ${t.status === 'Payé' ? '+' : ''}${money(t.amount)}
+        </div>
+      </div>`).join('');
+  }
+
+  /* =========================================================
+     5. TRANSACTIONS VIEW
+     ========================================================= */
+  function renderTransactionsView() {
+    const f = state.txFilters;
+    const q = (f.q || '').trim().toLowerCase();
+    const gq = state.globalSearch.trim().toLowerCase();
+
+    let rows = state.transactions.filter((t) => {
+      if (f.from && t.date < f.from) return false;
+      if (f.to && t.date > f.to) return false;
+      if (f.status !== 'Tous' && t.status !== f.status) return false;
+      if (f.service !== 'Tous' && t.service !== f.service) return false;
+
+      const hay = (t.customerName + ' ' + t.method + ' ' + t.amount + ' ' + t.service).toLowerCase();
+      if (q && !hay.includes(q)) return false;
+      if (gq && !hay.includes(gq)) return false;
+      return true;
+    });
+
+    rows.sort((a, b) => b.date.localeCompare(a.date));
+
+    const paid    = rows.filter((t) => t.status === 'Payé').reduce((s, t) => s + t.amount, 0);
+    const pending = rows.filter((t) => t.status === 'En attente').reduce((s, t) => s + t.amount, 0);
+
+    $('#txTotal').textContent   = money(paid + pending);
+    $('#txPaid').textContent    = money(paid);
+    $('#txPending').textContent = money(pending);
+    $('#txCount').textContent   = fmtNum(rows.length);
+
+    const body = $('#txTableBody');
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="7"><div class="empty">Aucune transaction ne correspond à vos filtres.</div></td></tr>';
+      return;
+    }
+
+    body.innerHTML = rows.map((t) => {
+      const isPaid = t.status === 'Payé';
+      return `
+      <tr>
+        <td><div class="cell-name">${t.customerName}</div></td>
+        <td>${t.service}</td>
+        <td class="mono">${fmtDate(t.date)}</td>
+        <td>${t.method}</td>
+        <td style="text-align:right" class="${isPaid ? 'amt-pos' : 'amt-pend'}">${money(t.amount)}</td>
+        <td><span class="badge ${isPaid ? 'paid' : 'pending'}">${t.status}</span></td>
+        <td>
+          ${isPaid
+            ? '<span class="muted" style="font-size:11px">—</span>'
+            : `<button class="action-btn" data-id="${t.id}">Marquer payé</button>`}
+        </td>
+      </tr>`;
+    }).join('');
+
+    $$('#txTableBody .action-btn').forEach((btn) => {
+      btn.addEventListener('click', () => openMarkPaidModal(+btn.dataset.id));
+    });
+  }
+
+  function openMarkPaidModal(txId) {
+    const tx = state.transactions.find((t) => t.id === txId);
+    if (!tx || tx.status === 'Payé') return;
+
+    openAppModal(`
+      <div class="modal-head">
+        <h3>Confirmer le paiement</h3>
+        <button class="modal-close" id="mcClose">&times;</button>
+      </div>
+      <p class="modal-sub">
+        Client : <b>${tx.customerName}</b> · Montant : <b>${money(tx.amount)}</b>
+      </p>
+      <form id="markPaidForm">
+        <div class="form-grid">
+          <div class="field full">
+            <label>Méthode de paiement *</label>
+            <select id="mpMethod">
+              ${PAYMENT_METHODS.map((m) => `<option ${m === tx.method ? 'selected' : ''}>${m}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions" style="margin-top:18px">
+          <button type="button" class="btn btn-no" id="mpCancel">Annuler</button>
+          <button type="submit" class="btn btn-ok">Confirmer le paiement</button>
+        </div>
+      </form>
+    `);
+
+    $('#mcClose').onclick = closeAppModal;
+    $('#mpCancel').onclick = closeAppModal;
+
+    $('#markPaidForm').onsubmit = (e) => {
+      e.preventDefault();
+      tx.status = 'Payé';
+      tx.method = $('#mpMethod').value;
+      closeAppModal();
+      renderCurrentView();
+      showToast(`Paiement de ${tx.customerName} marqué comme payé ✓`);
+    };
+  }
+
+  /* =========================================================
+     6. CLIENTS VIEW
+     ========================================================= */
+  function renderCustomersView() {
+    const f = state.custFilters;
+    const q = (f.q || '').trim().toLowerCase();
+    const gq = state.globalSearch.trim().toLowerCase();
+
+    let rows = state.customers.filter((c) => {
+      if (f.from && c.date < f.from) return false;
+      if (f.to && c.date > f.to) return false;
+      if (f.service !== 'Tous' && c.service !== f.service) return false;
+      if (f.status !== 'Tous' && c.status !== f.status) return false;
+
+      const hay = (c.name + ' ' + c.email + ' ' + c.phone).toLowerCase();
+      if (q && !hay.includes(q)) return false;
+      if (gq && !hay.includes(gq)) return false;
+      return true;
+    });
+
+    rows.sort((a, b) => b.date.localeCompare(a.date));
+
+    const active = rows.filter((c) => c.status === 'Actif').length;
+    const photo  = rows.filter((c) => c.service === 'Photographie').length;
+    const video  = rows.filter((c) => c.service === 'Vidéo').length;
+
+    $('#custTotal').textContent  = fmtNum(rows.length);
+    $('#custActive').textContent = fmtNum(active);
+    $('#custPhoto').textContent  = fmtNum(photo);
+    $('#custVideo').textContent  = fmtNum(video);
+
+    const body = $('#custTableBody');
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="8"><div class="empty">Aucun client ne correspond à vos filtres.</div></td></tr>';
+      return;
+    }
+
+    body.innerHTML = rows.map((c) => {
+      const s = customerSummary(c.id);
+      const payLabel = s.count === 0 ? 'Aucun' : (s.hasPending ? 'En attente' : 'Payé');
+      const payClass = s.count === 0 ? 'inactive' : (s.hasPending ? 'pending' : 'paid');
+      const custClass = c.status === 'Actif' ? 'active' : 'inactive';
+      return `
+      <tr>
+        <td><div class="cell-name">${c.name}</div></td>
+        <td>${c.email}</td>
+        <td class="mono">${c.phone}</td>
+        <td>${c.service}</td>
+        <td class="mono">${fmtDate(c.date)}</td>
+        <td style="text-align:right">${s.count === 0 ? '—' : money(s.total)}</td>
+        <td><span class="badge ${payClass}">${payLabel}</span></td>
+        <td><span class="badge ${custClass}">${c.status}</span></td>
+      </tr>`;
+    }).join('');
+  }
+
+  /* =========================================================
+     7. RAPPORTS VIEW
+     ========================================================= */
+  function renderReportsView() {
+    const f = state.reportFilters;
+    const rows = state.transactions.filter((t) => t.date >= f.from && t.date <= f.to);
+
+    const paidRows = rows.filter((t) => t.status === 'Payé');
+    const revenue  = paidRows.reduce((s, t) => s + t.amount, 0);
+    const pending  = rows.filter((t) => t.status === 'En attente').reduce((s, t) => s + t.amount, 0);
+    const avg      = paidRows.length ? revenue / paidRows.length : 0;
+
+    $('#repRevenue').textContent  = money(revenue);
+    $('#repPending').textContent  = money(pending);
+    $('#repBookings').textContent = fmtNum(rows.length);
+    $('#repAvg').textContent      = money(avg);
+    $('#repRangeLabel').textContent = fmtDate(f.from) + ' – ' + fmtDate(f.to);
+
+    const months = MONTHS.map((m, i) => ({ m, i })).filter(({ i }) => {
+      const ms = '2026-' + pad2(i + 1) + '-01';
+      const me = '2026-' + pad2(i + 1) + '-31';
+      return me >= f.from && ms <= f.to;
+    });
+
+    const perMonth = months.map(({ m, i }) => {
+      const sum = rows.filter((t) => (+t.date.split('-')[1] - 1) === i && t.status === 'Payé')
+                      .reduce((s, t) => s + t.amount, 0);
+      return { m, sum };
+    });
+
+    const maxM = Math.max(...perMonth.map((p) => p.sum), 1);
+
+    $('#repChart').innerHTML = perMonth.map((p) => `
+      <div class="rbar-wrap">
+        <div class="rbar" style="height:${(p.sum / maxM * 100).toFixed(1)}%">
+          <span>${p.sum ? moneyK(p.sum) : ''}</span>
+        </div>
+        <div class="rlabel">${p.m}</div>
+      </div>`).join('');
+
+    const services = SERVICES.map((name) => {
+      const list = paidRows.filter((t) => t.service === name);
+      return { name, count: list.length, total: list.reduce((s, t) => s + t.amount, 0) };
+    });
+
+    const grand = services.reduce((s, x) => s + x.total, 0) || 1;
+
+    $('#repServiceBody').innerHTML = services.map((s) => `
+      <tr>
+        <td><div class="cell-name">${s.name}</div></td>
+        <td style="text-align:right">${fmtNum(s.count)}</td>
+        <td style="text-align:right" class="amt-pos">${money(s.total)}</td>
+        <td style="text-align:right">${(s.total / grand * 100).toFixed(0)}%</td>
+      </tr>`).join('');
+
+    const byClient = {};
+    paidRows.forEach((t) => {
+      if (!byClient[t.customerName]) byClient[t.customerName] = { total: 0, count: 0, service: t.service };
+      byClient[t.customerName].total += t.amount;
+      byClient[t.customerName].count++;
+    });
+
+    const top = Object.entries(byClient).sort((a, b) => b[1].total - a[1].total).slice(0, 6);
+    const topBody = $('#repTopBody');
+
+    if (!top.length) {
+      topBody.innerHTML = '<tr><td colspan="5"><div class="empty">Aucune réservation payée dans cette période.</div></td></tr>';
+      return;
+    }
+
+    topBody.innerHTML = top.map(([name, data], i) => `
+      <tr>
+        <td class="mono">${i + 1}</td>
+        <td><div class="cell-name">${name}</div></td>
+        <td>${data.service}</td>
+        <td style="text-align:right">${fmtNum(data.count)}</td>
+        <td style="text-align:right" class="amt-pos">${money(data.total)}</td>
+      </tr>`).join('');
+  }
+
+  /* =========================================================
+     8. PARAMÈTRES VIEW
+     ========================================================= */
+  function renderSettingsView() {
+    renderAddons();
+  }
+
+  function renderAddons() {
+    const wrap = $('#addonsList');
+    if (!state.addons.length) {
+      wrap.innerHTML = '<div class="empty">Aucune option pour le moment. Ajoutez-en une ci-dessous.</div>';
+      return;
+    }
+
+    wrap.innerHTML = state.addons.map((a) => `
+      <div class="addon-item">
+        <div class="addon-name">${a.name}</div>
+        <div class="addon-price">${money(a.price)}</div>
+        <button class="addon-del" data-id="${a.id}">Retirer</button>
+      </div>`).join('');
+
+    $$('#addonsList .addon-del').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = +btn.dataset.id;
+        state.addons = state.addons.filter((a) => a.id !== id);
+        renderAddons();
+        showToast('Option retirée');
+      });
+    });
+  }
+
+  /* =========================================================
+     9. MISE À JOUR VIEW
+     ========================================================= */
+  function renderUpdateView() {
+    $('#updateVersionPill').textContent = state.version;
+    $('#currentVersion').textContent = state.version;
+  }
+
+  function openUpdateConfirm() {
+    $('#updateConfirmOverlay').classList.add('show');
+  }
+  function closeUpdateConfirm() {
+    $('#updateConfirmOverlay').classList.remove('show');
+  }
+
+  function startUpdateLoading() {
+    closeUpdateConfirm();
+
+    const screen = $('#updateScreen');
+    const card = $('#updateCard');
+    const fill = $('#updateFill');
+    const wait = $('#updateWait');
+    const title = $('#updateTitle');
+
+    card.classList.remove('done');
+    fill.style.width = '0%';
+    wait.textContent = 'VEUILLEZ PATIENTER ( 0% )';
+    title.textContent = 'MISE À JOUR';
+    screen.classList.add('show');
+
+    clearInterval(state.updateTimer);
+    let pct = 0;
+
+    state.updateTimer = setInterval(() => {
+      pct = Math.min(100, pct + rnd(1, 4));
+      fill.style.width = pct + '%';
+      wait.textContent = 'VEUILLEZ PATIENTER ( ' + pct + '% )';
+
+      if (pct >= 100) {
+        clearInterval(state.updateTimer);
+        state.updateTimer = null;
+        card.classList.add('done');
+        title.textContent = 'MISE À JOUR TERMINÉE';
+        wait.textContent = 'TERMINÉ ( 100% )';
+        state.version = 'v1.5.0';
+        renderUpdateView();
+        showToast('Mise à jour v1.5.0 installée ✓');
+      }
+    }, 130);
+  }
+
+  $('#updNo').addEventListener('click', () => {
+    closeUpdateConfirm();
+    showToast('Mise à jour annulée');
+  });
+  $('#updYes').addEventListener('click', startUpdateLoading);
+
+  $('#updateClose').addEventListener('click', () => {
+    $('#updateScreen').classList.remove('show');
+    clearInterval(state.updateTimer);
+    state.updateTimer = null;
+  });
+
+  $('#installUpdateBtn').addEventListener('click', openUpdateConfirm);
+
+  $('#updateConfirmOverlay').addEventListener('click', (e) => {
+    if (e.target === $('#updateConfirmOverlay')) closeUpdateConfirm();
+  });
+
+  /* =========================================================
+     10. VIEW SWITCHING
+     ========================================================= */
+  const VIEW_META = {
+    Overview:     ['Tableau de bord', 'Michel Best Images · Décembre 2026 · Tous les systèmes opérationnels'],
+    Transactions: ['Transactions', 'Tous les paiements — payés et en attente'],
+    Customers:    ['Clients', 'Tous les clients en photographie et vidéo'],
+    Reports:      ['Rapports', 'Revenus, réservations et meilleurs clients par période'],
+    Settings:     ['Paramètres', 'Profil, tarifs, options et sécurité'],
+    Update:       ['Mise à jour', "Gérez les mises à jour de l'application"]
+  };
+
+  function showView(name) {
+    state.currentView = name;
+    $$('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + name));
+    $$('.nav-item').forEach((n) => n.classList.toggle('active', n.dataset.view === name));
+
+    const meta = VIEW_META[name] || ['Tableau de bord', ''];
+    $('#pageTitle').textContent = meta[0];
+    $('#pageSub').textContent = meta[1];
+
+    renderCurrentView();
+  }
+
+  function renderCurrentView() {
+    switch (state.currentView) {
+      case 'Overview':     renderOverview(); break;
+      case 'Transactions': renderTransactionsView(); break;
+      case 'Customers':    renderCustomersView(); break;
+      case 'Reports':      renderReportsView(); break;
+      case 'Settings':     renderSettingsView(); break;
+      case 'Update':       renderUpdateView(); break;
+    }
+  }
+
+  /* =========================================================
+     11. MODALS
+     ========================================================= */
+  function openAppModal(html) {
+    $('#appModalContent').innerHTML = html;
+    $('#appModal').classList.add('show');
+  }
+  function closeAppModal() {
+    $('#appModal').classList.remove('show');
+  }
+
+  $('#appModal').addEventListener('click', (e) => {
+    if (e.target === $('#appModal')) closeAppModal();
+  });
+
+  /* --- Ajouter un client --- */
+  function openCustomerModal() {
+    openAppModal(`
+      <div class="modal-head">
+        <h3>Ajouter un nouveau client</h3>
+        <button class="modal-close" id="mcClose">&times;</button>
+      </div>
+      <p class="modal-sub">Michel Best Images propose deux services : Photographie et Vidéo.</p>
+      <form id="customerForm">
+        <div class="form-grid">
+          <div class="field full">
+            <label>Nom complet *</label>
+            <input id="cfName" required placeholder="ex. Olivia Bennett">
+          </div>
+          <div class="field">
+            <label>Email *</label>
+            <input id="cfEmail" type="email" required placeholder="nom@email.com">
+          </div>
+          <div class="field">
+            <label>Téléphone (Haïti)</label>
+            <input id="cfPhone" placeholder="34 56 7890" inputmode="numeric">
+            <div style="font-size:10px;color:#94a3b8">8 chiffres, sans +509</div>
+          </div>
+          <div class="field">
+            <label>Service *</label>
+            <select id="cfService" required>
+              <option value="Photographie">Photographie</option>
+              <option value="Vidéo">Vidéo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Date d'inscription *</label>
+            <input id="cfDate" type="date" value="2026-12-20" required>
+          </div>
+          <div class="field">
+            <label>Statut client</label>
+            <select id="cfStatus">
+              <option>Actif</option>
+              <option>Inactif</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Montant (G)</label>
+            <input id="cfAmount" type="number" min="0" step="500" value="0" placeholder="0">
+          </div>
+          <div class="field">
+            <label>Statut du paiement</label>
+            <select id="cfPaymentStatus">
+              <option>En attente</option>
+              <option>Payé</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label>Méthode de paiement</label>
+            <select id="cfMethod">
+              ${PAYMENT_METHODS.map((m) => `<option>${m}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <p style="font-size:11px;color:#8b98a8;margin:10px 0 0">
+          Si un montant supérieur à 0 est saisi, une transaction sera automatiquement créée.
+        </p>
+        <div class="modal-actions" style="margin-top:18px">
+          <button type="button" class="btn btn-no" id="cfCancel">Annuler</button>
+          <button type="submit" class="btn btn-ok">Ajouter le client</button>
+        </div>
+      </form>
+    `);
+
+    $('#mcClose').onclick = closeAppModal;
+    $('#cfCancel').onclick = closeAppModal;
+
+    $('#customerForm').onsubmit = (e) => {
+      e.preventDefault();
+
+      const name = $('#cfName').value.trim();
+      const email = $('#cfEmail').value.trim();
+      const rawPhone = $('#cfPhone').value.trim();
+      const phoneDigits = rawPhone.replace(/\D/g, '');
+
+      if (!name || !email) {
+        showToast('Le nom et l\'email sont obligatoires');
+        return;
+      }
+      if (rawPhone && phoneDigits.length !== 8) {
+        showToast('Téléphone invalide : 8 chiffres sans +509');
+        return;
+      }
+
+      const amount = Math.max(0, parseFloat($('#cfAmount').value) || 0);
+      const payStatus = $('#cfPaymentStatus').value;
+      const method = $('#cfMethod').value;
+      const joinDate = $('#cfDate').value;
+
+      const customer = {
+        id: idSeq++,
+        name,
+        email,
+        phone: rawPhone ? normalizePhone(rawPhone) : haitiPhone(),
+        service: $('#cfService').value,
+        date: joinDate,
+        status: $('#cfStatus').value
+      };
+
+      state.customers.unshift(customer);
+
+      if (amount > 0) {
+        state.transactions.unshift({
+          id: idSeq++,
+          customerId: customer.id,
+          customerName: customer.name,
+          service: customer.service,
+          date: joinDate,
+          amount: Math.round(amount),
+          method,
+          status: payStatus
+        });
+        state.transactions.sort((a, b) => b.date.localeCompare(a.date));
+      }
+
+      closeAppModal();
+      renderCurrentView();
+      showToast('Client "' + name + '" ajouté ✓');
+    };
+
+    $('#cfName').focus();
+  }
+
+  /* --- Ajouter une transaction --- */
+  function openTransactionModal() {
+    const opts = state.customers
+      .slice()
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((c) => `<option value="${c.id}">${c.name} — ${c.service}</option>`)
+      .join('');
+
+    openAppModal(`
+      <div class="modal-head">
+        <h3>Ajouter une transaction</h3>
+        <button class="modal-close" id="mcClose">&times;</button>
+      </div>
+      <p class="modal-sub">Enregistrez un paiement client. Marquez-le Payé ou En attente.</p>
+      <form id="txForm">
+        <div class="form-grid">
+          <div class="field full">
+            <label>Client *</label>
+            <select id="tfClient" required>${opts}</select>
+          </div>
+          <div class="field">
+            <label>Montant (G) *</label>
+            <input id="tfAmount" type="number" min="1" step="1" required placeholder="120000">
+          </div>
+          <div class="field">
+            <label>Date *</label>
+            <input id="tfDate" type="date" value="2026-12-20" required>
+          </div>
+          <div class="field">
+            <label>Méthode</label>
+            <select id="tfMethod">
+              ${PAYMENT_METHODS.map((m) => `<option>${m}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label>Statut</label>
+            <select id="tfStatus">
+              <option>Payé</option>
+              <option>En attente</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions" style="margin-top:18px">
+          <button type="button" class="btn btn-no" id="tfCancel">Annuler</button>
+          <button type="submit" class="btn btn-ok">Ajouter la transaction</button>
+        </div>
+      </form>
+    `);
+
+    $('#mcClose').onclick = closeAppModal;
+    $('#tfCancel').onclick = closeAppModal;
+
+    $('#txForm').onsubmit = (e) => {
+      e.preventDefault();
+
+      const cid = +$('#tfClient').value;
+      const customer = state.customers.find((c) => c.id === cid);
+      const amount = parseFloat($('#tfAmount').value);
+
+      if (!customer || !amount || amount <= 0) {
+        showToast('Veuillez entrer un montant valide');
+        return;
+      }
+
+      state.transactions.push({
+        id: idSeq++,
+        customerId: customer.id,
+        customerName: customer.name,
+        service: customer.service,
+        date: $('#tfDate').value,
+        amount: Math.round(amount),
+        method: $('#tfMethod').value,
+        status: $('#tfStatus').value
+      });
+
+      state.transactions.sort((a, b) => b.date.localeCompare(a.date));
+
+      closeAppModal();
+      renderCurrentView();
+      showToast('Transaction ajoutée ✓');
+    };
+
+    $('#tfAmount').focus();
+  }
+
+  /* =========================================================
+     12. DÉCONNEXION
+     ========================================================= */
+  const overlay = $('#overlay');
+  const lockScreen = $('#lockScreen');
+
+  function openLogoutModal() {
+    overlay.classList.add('show');
+    $('#noBtn').focus();
+  }
+  function closeLogoutModal() {
+    overlay.classList.remove('show');
+  }
+  function performLogout() {
+    closeLogoutModal();
+    lockScreen.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function signBackIn() {
+    lockScreen.classList.remove('show');
+    document.body.style.overflow = '';
+    showToast('Bon retour, Michel 👋');
+  }
+
+  $('#logoutBtn').addEventListener('click', openLogoutModal);
+  $('#noBtn').addEventListener('click', () => {
+    closeLogoutModal();
+    showToast('Déconnexion annulée');
+  });
+  $('#yesBtn').addEventListener('click', performLogout);
+  $('#signBackIn').addEventListener('click', signBackIn);
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeLogoutModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if ($('#appModal').classList.contains('show')) { closeAppModal(); return; }
+    if ($('#updateConfirmOverlay').classList.contains('show')) { closeUpdateConfirm(); return; }
+    if (overlay.classList.contains('show')) closeLogoutModal();
+  });
+
+  /* =========================================================
+     13. PROFILE DROPDOWN
+     ========================================================= */
+  const profileBtn = $('#profileBtn');
+  const profileMenu = $('#profileMenu');
+
+  profileBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    profileMenu.classList.toggle('show');
+  });
+
+  document.addEventListener('click', () => profileMenu.classList.remove('show'));
+
+  profileMenu.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    e.stopPropagation();
+    profileMenu.classList.remove('show');
+
+    if (btn.dataset.action === 'logout') openLogoutModal();
+    if (btn.dataset.action === 'settings') showView('Settings');
+  });
+
+  /* =========================================================
+     14. NAVIGATION
+     ========================================================= */
+  $('#nav').addEventListener('click', (e) => {
+    const item = e.target.closest('.nav-item');
+    if (!item) return;
+    showView(item.dataset.view);
+  });
+
+  /* =========================================================
+     15. RECHERCHE GLOBALE
+     ========================================================= */
+  $('#globalSearch').addEventListener('input', (e) => {
+    state.globalSearch = e.target.value;
+    if (['Overview','Transactions','Customers','Reports'].includes(state.currentView)) {
+      renderCurrentView();
+    }
+  });
+
+  /* =========================================================
+     16. APERÇU INTERACTIONS
+     ========================================================= */
+  $('#viewAllTx').addEventListener('click', () => showView('Transactions'));
+
+  /* =========================================================
+     17. TRANSACTIONS FILTERS
+     ========================================================= */
+  $('#txSearch').addEventListener('input', (e) => { state.txFilters.q = e.target.value; renderTransactionsView(); });
+  $('#txFrom').addEventListener('change',   (e) => { state.txFilters.from = e.target.value; renderTransactionsView(); });
+  $('#txTo').addEventListener('change',     (e) => { state.txFilters.to = e.target.value; renderTransactionsView(); });
+  $('#txStatus').addEventListener('change', (e) => { state.txFilters.status = e.target.value; renderTransactionsView(); });
+  $('#txService').addEventListener('change',(e) => { state.txFilters.service = e.target.value; renderTransactionsView(); });
+
+  $('#addTxBtn').addEventListener('click', openTransactionModal);
+
+  /* =========================================================
+     18. CLIENTS FILTERS
+     ========================================================= */
+  $('#custSearch').addEventListener('input', (e) => { state.custFilters.q = e.target.value; renderCustomersView(); });
+  $('#custFrom').addEventListener('change',  (e) => { state.custFilters.from = e.target.value; renderCustomersView(); });
+  $('#custTo').addEventListener('change',    (e) => { state.custFilters.to = e.target.value; renderCustomersView(); });
+  $('#custService').addEventListener('change',(e) => { state.custFilters.service = e.target.value; renderCustomersView(); });
+  $('#custStatus').addEventListener('change', (e) => { state.custFilters.status = e.target.value; renderCustomersView(); });
+
+  $('#addCustomerBtn').addEventListener('click', openCustomerModal);
+
+  /* =========================================================
+     19. RAPPORTS FILTERS
+     ========================================================= */
+  $('#repFrom').addEventListener('change', (e) => {
+    state.reportFilters.from = e.target.value || '2026-01-01';
+    renderReportsView();
+  });
+  $('#repTo').addEventListener('change', (e) => {
+    state.reportFilters.to = e.target.value || '2026-12-31';
+    renderReportsView();
+  });
+
+  $$('#view-Reports .chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      $$('#view-Reports .chip').forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+
+      const r = chip.dataset.range;
+      if (r === 'dec') {
+        state.reportFilters = { from: '2026-12-01', to: '2026-12-31' };
+      } else if (r === 'q4') {
+        state.reportFilters = { from: '2026-10-01', to: '2026-12-31' };
+      } else {
+        state.reportFilters = { from: '2026-01-01', to: '2026-12-31' };
+      }
+
+      $('#repFrom').value = state.reportFilters.from;
+      $('#repTo').value = state.reportFilters.to;
+      renderReportsView();
+    });
+  });
+
+  /* =========================================================
+     20. PARAMÈTRES INTERACTIONS
+     ========================================================= */
+  $('#saveProfile').addEventListener('click', () => {
+    const name = $('#setName').value.trim();
+    if (!name) { showToast('Le nom de l\'entreprise ne peut pas être vide'); return; }
+    showToast('Profil de l\'entreprise enregistré ✓');
+  });
+
+  $('#savePrices').addEventListener('click', () => {
+    const p = $('#pricePhoto').value;
+    const v = $('#priceVideo').value;
+    if (!p || !v) { showToast('Veuillez entrer les deux prix'); return; }
+    showToast('Tarifs mis à jour ✓');
+  });
+
+  $('#addAddon').addEventListener('click', () => {
+    const name = $('#addonName').value.trim();
+    const price = parseFloat($('#addonPrice').value);
+
+    if (!name) { showToast('Entrez un nom d\'option'); return; }
+    if (!price || price <= 0) { showToast('Entrez un prix valide'); return; }
+
+    state.addons.push({ id: idSeq++, name, price: Math.round(price) });
+    $('#addonName').value = '';
+    $('#addonPrice').value = '';
+    renderAddons();
+    showToast('Option "' + name + '" ajoutée ✓');
+  });
+
+  $('#resetPassword').addEventListener('click', () => {
+    const current = $('#pwCurrent').value;
+    const next = $('#pwNew').value;
+    const confirm = $('#pwConfirm').value;
+
+    if (!current) { showToast('Entrez votre mot de passe actuel'); return; }
+    if (next.length < 8) { showToast('Le nouveau mot de passe doit contenir au moins 8 caractères'); return; }
+    if (next !== confirm) { showToast('Les mots de passe ne correspondent pas'); return; }
+
+    $('#pwCurrent').value = '';
+    $('#pwNew').value = '';
+    $('#pwConfirm').value = '';
+    showToast('Mot de passe mis à jour avec succès ✓');
+  });
+
+  /* =========================================================
+     21. TOAST
+     ========================================================= */
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  /* =========================================================
+     22. INIT
+     ========================================================= */
+  function init() {
+    state.customers = makeCustomers(120);
+    state.transactions = makeTransactionsForCustomers(state.customers);
+
+    $('#sideAssets').textContent = fmtNum(state.assets);
+
+    renderOverview();
+    renderTransactionsView();
+    renderCustomersView();
+    renderReportsView();
+    renderSettingsView();
+    renderUpdateView();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
